@@ -1,7 +1,7 @@
 #include "core.h"
 #include <cstdio>
 #include <cstdlib>
-int encode(NSURL *, int, int, void (^)(double));
+int encode(NSURL *, int, int, void (^)(double), int bitrate = 0);
 bool prepareMusic(NSString*,NSString*,NSString**);
 bool combine(NSString*,NSString*,NSString*,NSString**);
 static NSString* join(NSString* d,NSString* f){return [d stringByAppendingPathComponent:f];}

@@ -67,7 +67,7 @@ static void activity(double f){
     label(tr(@"全年累计消耗", @"Active calories this year"),540,205,49,white,center,.31,2);
     months(t,report::hasBody?7.23:5.26,664./60.,false);
     label(tr(@"活动消耗最高的一天", @"Most active calories in a day"),540,180,53,white,two,.39,1);
-    label(report::peakKcal?fitnessDate(report::peakMonth,report::peakDay):tr(@"暂无记录", @"No data"),540,756,94,white,two,.47,-1.5);
+    label(report::haveEnergy?fitnessDate(report::peakMonth,report::peakDay):tr(@"暂无记录", @"No data"),540,756,94,white,two,.47,-1.5);
     label(num(report::year),540,891,45,gray,two,.25,2);
     if(report::haveEnergy)rowNumber(digit(report::peakKcal),tr(@"千卡", @"kcal"),540,1287,172,54,pink,two);
     if(two>0 && report::peakKcal){

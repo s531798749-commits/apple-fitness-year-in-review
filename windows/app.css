@@ -1,0 +1,56 @@
+*{box-sizing:border-box}
+:root{color-scheme:dark;font-family:-apple-system,"Segoe UI Variable","Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;background:#0a0a0b;color:#f5f5f7;--green:#bcff31}
+body{margin:0 auto;padding:0 5vw 36px;max-width:1270px}
+header,nav,main,.brand,.actions,label,.eyebrow{display:flex;align-items:center}
+header{justify-content:space-between;padding:26px 0;border-bottom:1px solid #252528}
+.brand{font-size:18px;font-weight:680;letter-spacing:-.35px;gap:6px}
+.brand span,small,.intro,#status,aside>p{color:#a8a8b1}
+.brand i{width:32px;height:32px;border-radius:100%;margin-right:5px;background:radial-gradient(#080808 14%,#06def6 16% 29%,#080808 31% 33%,#b2ff10 35% 49%,#080808 51% 53%,#ff2868 55% 70%,transparent 71%)}
+button,select,.browse,.primary{font:inherit;font-weight:600;font-size:14px;cursor:pointer;color:#f5f5f7;background:#262628;padding:11px 17px;border:0;border-radius:12px;text-align:center;text-decoration:none}
+button:disabled{opacity:.43;cursor:default}
+button:hover:enabled,.browse:hover,select:hover{filter:brightness(1.14)}
+nav{background:#1f1f21;border-radius:13px;padding:4px}
+nav button{padding:7px 17px;border-radius:10px;background:none;color:#aaa}
+nav [aria-pressed=true]{background:#414144;color:white}
+main{max-width:1000px;margin:54px auto;justify-content:space-between;gap:6vw}
+section{width:550px;min-width:0}
+.eyebrow{gap:8px;font-size:12px;color:var(--green);font-weight:700;letter-spacing:1.4px}
+.eyebrow b{width:7px;height:7px;border-radius:100%;background:var(--green)}
+h1{font-size:clamp(30px,4vw,49px);letter-spacing:-1.3px;line-height:1.09;margin:16px 0}
+.intro{font-size:16px;line-height:1.6;max-width:500px;margin-bottom:26px}
+.inputs{background:#171719;border-radius:21px;padding:2px 20px}
+label{gap:14px;position:relative;padding:20px 0;cursor:pointer}
+label+label,label:last-child{border-top:1px solid #303035}
+label:focus-within{outline:2px solid #61adff}
+label>span:nth-child(2){min-width:0;flex:1}
+label strong{font-size:16px;font-weight:600}
+small{display:block;margin-top:6px;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+input[type=file]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.tag{font-size:13px;font-weight:700;letter-spacing:.4px}
+.red{color:#ff3975}.lime{color:var(--green)}.blue{color:#35eafa}
+#clear{color:#ff5882;font-size:13px;margin:0 0 10px 28px;padding:4px 10px}
+#status{font-size:14px;line-height:1.6;margin:16px 0}
+#status[data-error=true]{color:#ff7094}
+progress{width:100%;accent-color:var(--green);margin-bottom:12px}
+.actions{gap:12px}
+.actions button,.primary{padding:16px 12px;font-size:15px;border-radius:15px}
+.primary{display:block;background:var(--green);color:#101505;flex:1;font-weight:750}
+#save{margin-top:12px}
+details{margin-top:23px;font-size:14px}
+summary{cursor:pointer}
+pre{color:#c6c6ca;line-height:1.75;white-space:pre-wrap;font:14px/1.8 inherit}
+details a{color:#3ce8fc}
+aside{width:min(29vw,343px);flex:none;text-align:center}
+aside>p{font-size:13px}
+.screen{position:relative;aspect-ratio:9/16;overflow:hidden;border:1px solid #2c2c2e;border-radius:29px;background:#000;box-shadow:0 28px 60px #0005;container-type:inline-size}
+canvas,video,#cover{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#cover{padding-top:32%;display:flex;align-items:center;flex-direction:column}
+#cover strong{font-size:18cqw;letter-spacing:-1cqw;margin-top:10%}
+#cover strong span{font-size:9cqw;margin-left:2cqw}
+#cover p{font-size:5.6cqw;font-weight:650;margin:3% 0}
+.rings,.rings div,.rings i{border-radius:100%;display:grid;place-items:center;background:conic-gradient(#b80020,#ff2275)}
+.rings{width:73%;aspect-ratio:1}
+.rings div{background:conic-gradient(#42c900,#c1ff06);width:74%;height:74%;border:1.2cqw solid black}
+.rings i{background:radial-gradient(black 47%,transparent 48%),conic-gradient(#0585cc,#00feef);width:63%;height:63%;border:1.2cqw solid black}
+[hidden]{display:none!important}
+@media(max-width:760px){main{display:block;margin:30px auto}section{width:100%}aside{width:min(78vw,315px);margin:30px auto}header{padding:15px 0}.brand span{display:none}.inputs{padding:0 13px}label{gap:8px}.browse,select{padding:9px 10px;max-width:42%}.actions button{font-size:14px}.brand{font-size:16px}nav button{padding:6px 10px}}

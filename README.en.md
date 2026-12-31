@@ -2,23 +2,40 @@
 
 [中文教程](README.md) · **English guide** · [Download the project ZIP](https://github.com/s531798749-commits/apple-fitness-year-in-review/archive/refs/heads/main.zip) · [Storyboard](docs/storyboard.jpg)
 
-Turn an Apple Health export into a **39.2-second** vertical video on your Mac. Choose English or Chinese, add an optional soundtrack, and export both 1080p and 4K MP4 files at 60 fps. The app also saves a text report so you can check the numbers before sharing.
+Turn an Apple Health export into a **39.2-second** vertical video at 60 fps. Choose English or Chinese, add an optional soundtrack, and check the numbers before sharing. Both editions process your files locally without an account.
+
+| Platform | Start here | Output |
+| --- | --- | --- |
+| Windows 10 / 11 | [Offline browser guide](#windows) · Open `Windows.html` in Edge or Chrome | 1080p or 4K with upscaled motion |
+| macOS 13+ | [Mac guide](#mac) · Open `AppleFitness.command` | Both 1080p and native 4K |
 
 ![English video frames rendered from fictional data](docs/preview-en.jpg)
 
 ## First run
 
-You need a Mac running **macOS 13 or later** and a Health export from your iPhone. The app processes your files locally. You can try it with [sample data](#try-the-demo) before using your own records. For other operating systems, see [Using the prompt](#using-the-prompt).
+Select **Try sample** in the Windows edition to try fictional data without a Health export. Mac users can [run the demo](#try-the-demo). You can also [use the prompt](#using-the-prompt).
 
 ### 1. Export your data from iPhone
 
 1. If you use an Apple Watch, wait for it to sync with your iPhone.
 2. Open **Health**. Tap **Summary** or **Browse**, then tap your profile picture or initials.
-3. Tap **Export All Health Data**. When the export is ready, share the ZIP with your Mac using AirDrop. Keep the file in a local folder you can write to. [Apple’s export instructions](https://support.apple.com/guide/iphone/share-your-health-data-iph5ede58c3d/ios)
+3. Tap **Export All Health Data**. When the export is ready, transfer the ZIP securely to your computer. You can use AirDrop on a Mac. Keep the file in a local folder you can write to. [Apple’s export instructions](https://support.apple.com/guide/iphone/share-your-health-data-iph5ede58c3d/ios)
 
 > Unzip the **project** you download from GitHub. Keep the **Health** ZIP intact. It can contain identifying information, routes and other sensitive records. Keep it out of GitHub, including issues and support requests.
 
-### 2. Launch the Mac app
+<a id="windows"></a>
+### 2A. Windows offline edition
+
+1. [Download the project ZIP](https://github.com/s531798749-commits/apple-fitness-year-in-review/archive/refs/heads/main.zip). Right-click it and choose **Extract All**. Keep `Windows.html` next to the `windows` folder. Open the extracted copy outside the ZIP viewer.
+2. Open `Windows.html` in a recent version of **Microsoft Edge** or **Google Chrome**. You can disconnect from the internet. No Python, FFmpeg or local server is needed.
+3. Select **English** in the upper right. Click **Choose file**, select the unmodified iPhone ZIP or its main HealthData XML, then **Check your numbers**. The report uses the year of the export.
+4. Optionally select **Choose audio**. Start with 1080p, click **Create MP4**, keep the tab open, then select **Save video**. Save the result before changing languages or files. The browser controls where downloads are stored.
+5. Export again for another language or resolution. The Windows edition uses the original 1080p text-free animation. The 4K setting scales the motion to 2160×3840 and draws text and charts at 4K. Use the Mac app for native 4K animation.
+
+The browser needs WebCodecs with H.264 decoding and encoding. Audio also requires AAC encoding. On an encoding error, try 1080p with audio removed. Older devices or browsers with restricted media features may lack the necessary codecs. Save the text report separately if needed.
+
+<a id="mac"></a>
+### 2B. Launch the Mac app
 
 1. [Download the project](https://github.com/s531798749-commits/apple-fitness-year-in-review/archive/refs/heads/main.zip) and unzip it.
 2. If you already have Xcode or the Command Line Tools for Xcode, skip this step. Otherwise open Terminal, run `xcode-select --install`, and complete the installation. [Apple’s setup guide](https://developer.apple.com/documentation/xcode/installing-the-command-line-tools/)
@@ -31,7 +48,7 @@ make app
 open build/AppleFitnessYear.app
 ```
 
-### 3. Choose a language and export
+### 3. Choose a language and export on Mac
 
 <p align="center"><img src="docs/app-en.jpg" width="460" alt="Mac app with English selected and controls for a Health ZIP, music and video export"></p>
 
@@ -63,7 +80,7 @@ Open `docs/prompt.html` locally to copy the prompt in one piece or three parts. 
 
 ## Troubleshooting
 
-**Why does the report end today?** The app starts on January 1 of the export year and ends on the export date. Only synced records are available for the last day. Use the command line below to select a previous year.
+**Why does the report end today?** The app starts on January 1 of the export year and ends on the export date. Only synced records are available for the last day. Use the Mac command line below to select a previous year.
 
 **Why do my totals differ from my watch?** Check the workout groups and overlaps above. The app distributes fractional minutes across groups so the displayed breakdown matches the total. Set `INCLUDE_OTHER_WORKOUTS` to `1` in [src/config.h](src/config.h) and rebuild to include a fifth group.
 
@@ -71,7 +88,7 @@ Open `docs/prompt.html` locally to copy the prompt in one piece or three parts. 
 
 ## Try the demo
 
-Run these commands in the project folder. Tests and sample generation use the Python 3 standard library. The Mac app itself builds with Apple’s command line tools and system frameworks.
+Run these commands in the Mac project folder. For browser tests see the [cross-platform guide](windows/README.md). Tests and sample generation use the Python 3 standard library. The Mac app itself builds with Apple’s command line tools and system frameworks.
 
 ```sh
 make test       # Run automated checks

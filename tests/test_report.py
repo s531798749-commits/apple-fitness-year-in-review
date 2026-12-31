@@ -126,6 +126,30 @@ class ReportTests(unittest.TestCase):
         body = record("StepCount", 40, "count")
         self.assertEqual(self.run_report(body), self.run_report(body, lang="zh"))
 
+    def test_zero_is_distinct_from_missing(self):
+        text = self.run_report(record("StepCount", 0, "count")
+                               + record("DistanceWalkingRunning", 0, "m")
+                               + record("ActiveEnergyBurned", 0, "kcal"))
+        self.assertIn("估算步数 0 步", text)
+        self.assertIn("约 0 公里", text)
+        self.assertIn("活动 0 千卡", text)
+
+    def test_reject_future_samples_in_same_year(self):
+        text = self.run_report(record("StepCount", 321, "count")
+                               + record("DistanceWalkingRunning", 1200, "m", "2024-03-01"))
+        self.assertNotIn("公里", text)
+
+    def test_ignore_extra_xml(self):
+        with tempfile.TemporaryDirectory() as directory:
+            z = Path(directory) / "archive.zip"
+            with zipfile.ZipFile(z, "w") as archive:
+                archive.writestr("apple_health_export/metadata.xml", "<metadata/>")
+                archive.writestr("apple_health_export/export.xml",
+                                 '<HealthData><ExportDate value="2024-03-02"/>'
+                                 + record("StepCount", 333, "count") + "</HealthData>")
+            text = subprocess.run([RENDER, z, directory, "check"], text=True, capture_output=True)
+            self.assertIn("333 步", text.stdout)
+
     def test_empty_export(self):
         self.assertIn("没有可用", self.run_report("", success=False))
 

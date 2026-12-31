@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file: data:; media-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Apple 健身年度报告 · Apple Fitness Year in Review</title>
+<link rel="stylesheet" href="windows/app.css">
+</head>
+<body>
+<header><div class="brand"><i></i>Apple Fitness <span>Year in Review</span></div>
+<nav aria-label="Language"><button id="zh" aria-pressed="true">中文</button><button id="en" aria-pressed="false">English</button></nav></header>
+<main>
+<section>
+  <p class="eyebrow"><b></b><span data-en="ON THIS DEVICE">本机离线制作</span></p>
+  <h1 data-en="Your year in motion">苹果健身年度报告</h1>
+  <p class="intro" data-en="Choose a Health export and optional music. Your files stay on this device.">选择 iPhone「健康」导出的压缩包，可自选配乐。文件只在本机处理。</p>
+  <div class="inputs">
+    <label><span class="tag red">01</span><span><strong data-en="Apple Health export">健康数据</strong><small id="fileName" data-en="Original ZIP or HealthData XML">原始 ZIP 或 HealthData XML</small></span><span class="browse" data-en="Choose file">选择文件</span><input id="file" type="file" accept=".zip,.xml"></label>
+    <label><span class="tag lime">02</span><span><strong data-en="Music">背景音乐</strong><small id="musicName" data-en="Optional · MP3, WAV or M4A">可选 · MP3、WAV 或 M4A</small></span><span class="browse" data-en="Choose audio">选择配乐</span><input id="music" type="file" accept="audio/*,video/mp4,video/quicktime"></label>
+    <button id="clear" hidden data-en="Remove audio">移除配乐</button>
+    <label><span class="tag blue">03</span><span><strong data-en="Video size">视频分辨率</strong><small>9∶16　·　60 fps　·　39.2 s</small></span>
+    <select id="size" aria-label="Video size"><option value="1080">1080p</option><option value="2160" data-en="4K · upscaled motion">4K · 动画放大</option></select></label>
+  </div>
+  <p id="status" role="status" aria-live="polite">请用最新版 Microsoft Edge 或 Chrome 打开完整解压后的项目。 / Extract all files and open in a recent Edge or Chrome.</p>
+  <progress id="progress" max="1" hidden></progress>
+  <div class="actions"><button class="primary" id="render" disabled data-en="Create MP4">生成 MP4 视频</button><button id="sample" data-en="Try sample">试用模拟数据</button><button id="cancel" hidden data-en="Cancel">取消</button></div>
+  <a id="save" hidden class="primary" data-en="Save video">保存视频</a>
+  <details id="details" hidden><summary data-en="Check your numbers">查看数据核对表</summary><pre id="summary"></pre><a id="report" data-en="Save report">保存核对表</a></details>
+</section>
+<aside>
+<div class="screen">
+  <div id="cover"><div class="rings"><div><i></i></div></div><strong>39.2<span>s</span></strong><p data-en="Your fitness story">你的运动故事</p></div>
+  <canvas width="1080" height="1920" hidden></canvas>
+  <video controls playsinline hidden></video>
+</div>
+<p data-en="Portrait video · H.264">竖屏视频 · H.264</p>
+</aside>
+</main>
+<script src="windows/health.js"></script><script src="windows/draw.js"></script>
+<script src="windows/video.js"></script><script src="windows/media/tracks.js"></script>
+<script src="windows/sample.js"></script><script src="windows/app.js"></script>
+</body></html>

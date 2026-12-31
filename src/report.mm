@@ -22,6 +22,7 @@ struct Data {
     array<int,13> starts={};
     array<bool,366> has={};
     array<double,366> summary={};
+    array<bool,366> hasFallback={};
     array<vector<Window>,5> training;
     Sources stride,dist,kcal;
     Samples mass,percentage;
@@ -141,7 +142,10 @@ struct Data {
             else if(!strcmp(unit,"mi"))v*=1.609344;
             else if(strcmp(unit,"km")){report::ignored++;return;}
             dist[key].push_back({s,e,v});
-        }else kcal[key].push_back({s,e,v*energyUnit(unit)});
+        }else if(double factor=energyUnit(unit)){
+            hasFallback[s/86400]=true;
+            kcal[key].push_back({s,e,v*factor});
+        }else report::ignored++;
     }
     // Use only uncovered portions of intervals from lower priority devices.
     double aggregate(Sources& db,int n,array<double,12>* months=nullptr,vector<double>* days=nullptr){
@@ -214,10 +218,14 @@ struct Data {
             energy[i]=has[i]?summary[i]:fallback[i];
             monthEnergy[month(i)]+=energy[i];
         }
-        int peak=int(max_element(energy.begin(),energy.end())-energy.begin());
+        int peak=0;
+        for(int i=0;i<n;i++){
+            if(!has[i]&&!hasFallback[i])continue;
+            if(!haveEnergy||energy[i]>energy[peak])peak=i;
+            haveEnergy=true;
+        }
         peakMonth=month(peak)+1;peakStart=starts[peakMonth-1];peakDay=peak-peakStart+1;
         peakKcal=lround(energy[peak]);moveKcal=lround(accumulate(energy.begin(),energy.end(),0.));
-        haveEnergy=peakKcal>0;
         int groups=training[4].empty()?4:5;
         double raw=0;
         vector<pair<double,int>> residual;
@@ -241,8 +249,13 @@ struct Data {
         int diff=runMinutes-accumulate(minutes.begin(),minutes.end(),0);
         for(int k=0;k<diff;k++)minutes[residual[k].second]++;
         totalDays=(int)count_if(days.begin(),days.end(),[](int v){return v>0;});
-        stepTotal=lround(aggregate(stride,n,&steps));haveSteps=stepTotal>0;
-        double km=aggregate(dist,n);footKm=lround(km);haveDistance=km>0;
+        auto recorded=[n](const Sources &sources){
+            for(const auto &group:sources)
+                for(const auto &row:group.second)if(row.start/86400<n)return true;
+            return false;
+        };
+        stepTotal=lround(aggregate(stride,n,&steps));haveSteps=recorded(stride);
+        double km=aggregate(dist,n);footKm=lround(km);haveDistance=recorded(dist);
         marathonCount=round(km/42.195*10)*.1;
         trend(mass,weight,n);trend(percentage,fat,n);hasBody=weight.count||fat.count;
         if(!hasBody&&!sessions&&!haveEnergy&&!haveSteps&&!haveDistance){error=video::english?"No usable health records for this year.":"本年度没有可用的健康记录";return false;}
@@ -253,8 +266,32 @@ struct Data {
 bool readZIP(NSString* path,int requestedYear,NSString **error){
     Data data{};data.requested=requestedYear;
     if(!path.isAbsolutePath)path=[NSFileManager.defaultManager.currentDirectoryPath stringByAppendingPathComponent:path];
+    // Select exactly one Health XML. Concatenating every XML breaks exports with sidecars.
+    NSTask *index=[NSTask new];
+    index.executableURL=[NSURL fileURLWithPath:@"/usr/bin/unzip"];
+    index.arguments=@[@"-Z1",path];
+    NSPipe *names=[NSPipe pipe];index.standardOutput=names;
+    index.standardError=NSFileHandle.fileHandleWithNullDevice;
+    NSError *reason=nil;
+    if(![index launchAndReturnError:&reason]){*error=reason.localizedDescription;return false;}
+    NSData *listing=[names.fileHandleForReading readDataToEndOfFile];
+    [index waitUntilExit];
+    NSString *entries=[[NSString alloc]initWithData:listing encoding:NSUTF8StringEncoding];
+    NSMutableArray *candidates=[NSMutableArray array],*preferred=[NSMutableArray array];
+    for(NSString *name in [entries componentsSeparatedByCharactersInSet:NSCharacterSet.newlineCharacterSet]){
+        NSString *base=name.lastPathComponent.lowercaseString;
+        if(![base hasSuffix:@".xml"] || [base isEqual:@"export_cda.xml"] || [name containsString:@"__MACOSX/"])continue;
+        [candidates addObject:name];
+        if([base isEqual:@"export.xml"] || [base isEqual:@"导出.xml"])[preferred addObject:name];
+    }
+    if(preferred.count)candidates=preferred;
+    if(index.terminationStatus!=0 || (entries && candidates.count!=1)){
+        *error=tr(@"请使用含一份健康主记录的原始 ZIP。",@"Choose an original ZIP with one Health XML file.");return false;
+    }
+    NSString *member=candidates.firstObject;
+    if([member hasPrefix:@"-"] || [member rangeOfCharacterFromSet:[NSCharacterSet characterSetWithCharactersInString:@"*?[]"]].location!=NSNotFound)member=nil;
     NSTask* unzip=[NSTask new];unzip.executableURL=[NSURL fileURLWithPath:@"/usr/bin/unzip"];
-    unzip.arguments=@[@"-p",@"-qq",path,@"*.xml",@"-x",@"*export_cda.xml",@"*__MACOSX/*"];
+    unzip.arguments=member?@[@"-p",@"-qq",path,member]:@[@"-p",@"-qq",path,@"*.xml",@"-x",@"*export_cda.xml",@"*__MACOSX/*"];
     NSPipe *pipe=[NSPipe pipe];unzip.standardOutput=pipe;
     unzip.standardError=NSFileHandle.fileHandleWithNullDevice;
     NSError *err=nil;
@@ -306,7 +343,7 @@ NSString *overview(){
         for(int i=0;i<counts.size();i++)[out appendFormat:@"%@ · %d× · %d hr %d min\n",activityLabels()[i],counts[i],minutes[i]/60,minutes[i]%60];
         if(haveSteps)[out appendFormat:@"Estimated steps: %d\n",stepTotal];
         if(haveDistance)[out appendFormat:@"Walking and running: ~%d km · Marathon equivalents: %.1f\n",footKm,marathonCount];
-        if(missing)[out appendFormat:@"Days without activity summaries: %d. Used available active energy samples.\n",missing];
+        if(missing)[out appendFormat:@"Days without activity summaries: %d. Only available active energy samples counted.\n",missing];
         if(excluded)[out appendFormat:@"Workouts outside the four groups: %d (excluded)\n",excluded];
         if(ignored)[out appendFormat:@"Skipped records: %d\n",ignored];
         return out;

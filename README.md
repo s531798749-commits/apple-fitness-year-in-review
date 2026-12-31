@@ -2,23 +2,40 @@
 
 **中文教程** · [English guide](README.en.md) · [下载项目 ZIP](https://github.com/s531798749-commits/apple-fitness-year-in-review/archive/refs/heads/main.zip) · [查看视频分镜](docs/storyboard.jpg)
 
-把 iPhone「健康」导出的 ZIP 变成一支 **39.2 秒**的健身年报。选中文或 English，可加自己的音乐，一次生成 1080p 和 4K 两个竖屏 MP4，另附一份数据核对表。视频为 60 帧/秒，全程在 Mac 本地制作。
+把 iPhone「健康」导出的 ZIP 变成一支 **39.2 秒、60 帧/秒**的竖屏健身年报。支持中文和 English、自选配乐和数据核对表。文件在本机处理，无需账号。
+
+| 系统 | 开始使用 | 导出 |
+| --- | --- | --- |
+| Windows 10 / 11 | [离线网页版教程](#windows) · 解压后用 Edge 或 Chrome 打开 `Windows.html` | 1080p，或 4K 画布（动画放大） |
+| macOS 13+ | [Mac 版教程](#mac) · 打开 `AppleFitness.command` | 一次生成 1080p 和原生 4K |
 
 ![模拟数据生成的中文视频预览，含身体变化、活动、锻炼和站立四个章节](docs/preview-zh.jpg)
 
 ## 第一次使用
 
-需要一台运行 **macOS 13 或更高版本**的 Mac，以及 iPhone 导出的健康数据。应用不需要 AI 账号。没有 Mac 可看下方的[提示词用法](#使用提示词)。
+可以直接在 Windows 离线版点「试用模拟数据」，不需要先导出个人记录。也可查看[提示词用法](#使用提示词)。
 
 ### 1. 从 iPhone 导出数据
 
 1. 如果使用 Apple Watch，先等当天记录同步到 iPhone。
 2. 打开 **健康**，点「摘要」右上角的头像或姓名首字母。看不到「摘要」时可从「浏览」进入。
-3. 选择 **导出所有健康数据**，完成后用隔空投送把 ZIP 发到 Mac。保留压缩包，放在可写的本机文件夹。[Apple 导出说明](https://support.apple.com/zh-cn/guide/iphone/iph5ede58c3d/ios)
+3. 选择 **导出所有健康数据**，完成后将 ZIP 安全地传到自己的电脑。使用 Mac 时可以用隔空投送。保留压缩包，放在可写的本机文件夹。[Apple 导出说明](https://support.apple.com/zh-cn/guide/iphone/iph5ede58c3d/ios)
 
 > 两个 ZIP 用法不同。GitHub 下载的项目 ZIP **需要解压**。iPhone 导出的健康 ZIP **不要解压**，也不要提交到 GitHub。健康 ZIP 可能包含路线、身份信息和其他敏感记录。
 
-### 2. 在 Mac 上打开应用
+<a id="windows"></a>
+### 2A. Windows 离线版
+
+1. [下载项目 ZIP](https://github.com/s531798749-commits/apple-fitness-year-in-review/archive/refs/heads/main.zip)，右键点 **全部提取**。请保留 `Windows.html` 和旁边的 `windows` 文件夹。不要在压缩包预览窗口里直接运行。
+2. 用最新版 **Microsoft Edge** 或 **Google Chrome** 打开解压后的 `Windows.html`。无需安装 Python、FFmpeg 或本地服务器。可以断网运行。
+3. 选 **中文** 或 **English**，点「选择文件」打开 iPhone 原始健康 ZIP 或其中的主 XML。默认使用导出年份。点击「查看数据核对表」检查统计。
+4. 可选本地音乐。先试 1080p，点「生成 MP4 视频」，保持标签页打开，完成后点 **保存视频**。更换语言或文件前先保存当前结果。保存位置由浏览器的下载设置决定。
+5. 需要另一种语言或分辨率时再生成一次。Windows 版复用 1080p 无字三环动画。4K 选项将动画放大至 2160×3840，并以 4K 绘制文字和数据图。需要原生 4K 三环动画时使用 Mac 版。
+
+若遇到编码错误，请检查浏览器是否支持 WebCodecs 的 H.264 编解码，先切回 1080p，移除配乐再试。带音乐的 MP4 还需要 AAC 编码支持。旧设备、精简系统或被禁用媒体功能的浏览器可能无法导出。Windows 版每次只导出一种分辨率，完成后可另存核对表。
+
+<a id="mac"></a>
+### 2B. 在 Mac 上打开应用
 
 1. [下载项目](https://github.com/s531798749-commits/apple-fitness-year-in-review/archive/refs/heads/main.zip)，解压后打开项目文件夹。
 2. 首次使用需要 Apple 命令行工具。已经安装 Xcode 或这些工具可跳过。打开「终端」，运行 `xcode-select --install`，按提示完成安装。[Apple 安装说明](https://developer.apple.com/documentation/xcode/installing-the-command-line-tools/)
@@ -31,7 +48,7 @@ make app
 open build/AppleFitnessYear.app
 ```
 
-### 3. 选择语言和音乐，生成视频
+### 3. Mac 版选择语言和配乐，生成视频
 
 <p align="center"><img src="docs/app-zh.jpg" width="460" alt="Apple 健身年度报告窗口，依次选择语言、健康数据和背景音乐，然后生成两版视频"></p>
 
@@ -68,7 +85,7 @@ open build/AppleFitnessYear.app
 
 ## 常见问题
 
-**为什么只统计到今天？** 默认统计健康数据导出年份的 1 月 1 日至导出当天，最后一天只包括已同步记录。要生成往年报告，可在下方命令中指定年份。
+**为什么只统计到今天？** 默认统计健康数据导出年份的 1 月 1 日至导出当天，最后一天只包括已同步记录。要生成往年报告，可在下方 Mac 命令中指定年份。
 
 **为什么训练次数和手表不同？** 同一个训练可能被多个来源记录。程序合并同组重叠时段，明细分钟按余数分配以对齐总时长。希望统计其他运动，可将 [src/config.h](src/config.h) 中的 `INCLUDE_OTHER_WORKOUTS` 改为 `1` 后重新编译，明细会追加「其他训练」。
 
@@ -76,7 +93,7 @@ open build/AppleFitnessYear.app
 
 ## 本地试用与开发
 
-命令在项目根目录执行。测试、模拟数据和制作分享包需要 Python 3，仅使用标准库。构建应用本身使用 macOS 自带框架和 Apple 命令行工具。
+以下命令在 Mac 项目根目录执行。Windows 版开发与测试请参考[跨平台测试说明](windows/README.md)。测试、模拟数据和制作分享包需要 Python 3，仅使用标准库。构建应用本身使用 macOS 自带框架和 Apple 命令行工具。
 
 ```sh
 make test       # 运行自动化测试

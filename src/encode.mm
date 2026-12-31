@@ -27,7 +27,7 @@ static bool render(CVPixelBufferRef frame, CGColorSpaceRef rgb, int i) {
     return CVPixelBufferUnlockBaseAddress(frame, 0) == kCVReturnSuccess && ctx;
 }
 
-int encode(NSURL *url, int n, int w, void (^progress)(double)) {
+int encode(NSURL *url, int n, int w, void (^progress)(double), int bitrate) {
     int h = 2 * int(std::lround(w * 8.0 / 9.0)); // nearest even dimension for 4:2:0
     NSError *error = nil;
     AVAssetWriter *writer = [[AVAssetWriter alloc] initWithURL:url fileType:AVFileTypeMPEG4 error:&error];
@@ -38,7 +38,7 @@ int encode(NSURL *url, int n, int w, void (^progress)(double)) {
     NSDictionary *settings = @{
         AVVideoCodecKey:(w==1080?AVVideoCodecTypeH264:AVVideoCodecTypeHEVC), AVVideoWidthKey:@(w), AVVideoHeightKey:@(h),
         AVVideoCompressionPropertiesKey:@{
-            AVVideoAverageBitRateKey:@(w==1080?11000000:24000000),
+            AVVideoAverageBitRateKey:@(bitrate?bitrate:(w==1080?11000000:24000000)),
             AVVideoProfileLevelKey:(w==1080?AVVideoProfileLevelH264HighAutoLevel:@"HEVC_Main_AutoLevel"),
             AVVideoExpectedSourceFrameRateKey:@(fps),
             AVVideoAllowFrameReorderingKey:@NO,
