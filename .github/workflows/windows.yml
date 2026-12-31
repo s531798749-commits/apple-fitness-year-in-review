@@ -35,3 +35,11 @@ jobs:
           LANG_UI: en
           SIZE: '1080'
         run: node tests/browser.cjs
+      - name: Check Chinese export and the four-second fade in Chrome
+        env:
+          ENGINE: chrome
+          LANG_UI: zh
+          SIZE: '1080'
+          TEST_TONE: '1'
+          CHECK_DIR: build/browser-audio
+        run: node tests/browser.cjs
