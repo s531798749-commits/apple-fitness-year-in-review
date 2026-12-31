@@ -1,0 +1,37 @@
+name: Windows offline export
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/windows.yml'
+      - 'Windows.html'
+      - 'windows/**'
+      - 'tests/browser.cjs'
+      - 'tests/windows.test.cjs'
+      - 'tools/sample.py'
+
+permissions:
+  contents: read
+
+jobs:
+  offline-export:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build fictional Health export
+        run: python tools/sample.py
+      - name: Check Health parser and animation tracks
+        run: node --test tests/windows.test.cjs
+      - name: Install browser driver for tests only
+        run: npm install --no-package-lock --no-save --ignore-scripts --no-audit --no-fund playwright-core@1.56.1
+      - name: Create and check an offline MP4 in Edge
+        env:
+          ENGINE: msedge
+          LANG_UI: en
+          SIZE: '1080'
+        run: node tests/browser.cjs
