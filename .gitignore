@@ -34,6 +34,10 @@ __pycache__/
 *.png
 *.jpg
 !docs/storyboard.jpg
+!docs/app-zh.jpg
+!docs/app-en.jpg
+!docs/preview-en.jpg
+!docs/preview-zh.jpg
 *.txt
 !docs/prompt.txt
 苹果健身年度报告-*/

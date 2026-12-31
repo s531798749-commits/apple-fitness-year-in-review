@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plist version="1.0">
+<dict>
+    <key>CFBundleDevelopmentRegion</key><string>zh_CN</string>
+    <key>CFBundleDisplayName</key><string>Apple 健身年度报告</string>
+    <key>CFBundleExecutable</key><string>Fitness</string>
+    <key>CFBundleIdentifier</key><string>local.fitnessyear.studio</string>
+    <key>CFBundleIconFile</key><string>Fitness.icns</string>
+    <key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
+    <key>CFBundleName</key><string>AppleFitnessYear</string>
+    <key>CFBundlePackageType</key><string>APPL</string>
+    <key>CFBundleShortVersionString</key><string>1.0.0</string>
+    <key>CFBundleVersion</key><string>1</string>
+    <key>LSMinimumSystemVersion</key><string>13.0</string>
+    <key>NSHighResolutionCapable</key><true/>
+    <key>NSPrincipalClass</key><string>NSApplication</string>
+    <key>NSDownloadsFolderUsageDescription</key><string>读取所选健康文件和配乐，将成片保存到导出包旁边。</string>
+    <key>NSDocumentsFolderUsageDescription</key><string>读取所选健康文件和配乐，将成片保存到导出包旁边。</string>
+    <key>NSDesktopFolderUsageDescription</key><string>读取所选健康文件和配乐，将成片保存到导出包旁边。</string>
+</dict>
+</plist>
